@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Kalam-e-Sarkar Ala Hazrat</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root { --primary: #064e3b; --gold: #d4af37; --bg: #f4f7f6; }
+        body, html { margin: 0; padding: 0; width: 100%; overflow-x: hidden; background: var(--bg); font-family: 'Poppins', sans-serif; }
+        .wrapper { max-width: 1440px; margin: 0 auto; background: white; min-height: 100vh; box-shadow: 0 0 50px rgba(0,0,0,0.1); }
+        nav { background: var(--primary); padding: 15px 5%; display: flex; justify-content: center; align-items: center; border-bottom: 3px solid var(--gold); position: sticky; top: 0; z-index: 100; }
+        .logo { color: var(--gold); font-family: 'Amiri', serif; font-size: 1.8rem; text-decoration: none; font-weight: bold; }
+        .hero { background: linear-gradient(rgba(6, 78, 59, 0.85), rgba(6, 78, 59, 0.85)), url('https://images.unsplash.com/photo-1590073242678-70ee3fc28e8e?auto=format&fit=crop&q=80&w=1500'); background-size: cover; background-position: center; height: 300px; display: flex; flex-direction: column; justify-content: center; align-items: center; color: white; text-align: center; padding: 0 20px; }
+        .hero h1 { font-family: 'Amiri', serif; font-size: clamp(1.8rem, 6vw, 2.8rem); line-height: 1.2; margin: 0; color: var(--gold); text-align: center; max-width: 100%; word-wrap: break-word; }
+        .hero p { font-size: 1.1rem; margin-top: 10px; opacity: 0.9; }
+        .search-area { max-width: 600px; margin: -25px auto 40px; padding: 0 20px; }
+        .search-box { display: flex; background: white; border-radius: 50px; padding: 5px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); border: 1px solid #eee; }
+        .search-box input { flex: 1; border: none; padding: 12px 20px; border-radius: 50px; outline: none; }
+        
+        /* Ad Slot Style */
+        .ad-slot { text-align: center; margin: 20px auto; overflow: hidden; display: flex; justify-content: center; }
+
+        .container { padding: 20px; max-width: 1200px; margin: 0 auto; }
+        .kalam-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 25px; }
+        .kalam-card { background: white; border-radius: 15px; overflow: hidden; border: 1px solid #eee; transition: 0.3s; }
+        .kalam-card:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
+        .video-box { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; background: #000; }
+        .video-box iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none; }
+        .card-body { padding: 20px; }
+        .card-body h3 { font-family: 'Amiri', serif; font-size: 1.5rem; color: var(--primary); margin: 0 0 10px; }
+        .btn-gold { background: var(--gold); color: black; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; font-weight: 600; width: 100%; }
+        
+        /* Modal Style */
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); z-index: 1000; justify-content: center; align-items: center; }
+        .modal-content { background: white; width: 90%; max-width: 600px; padding: 30px; border-radius: 15px; text-align: center; max-height: 80vh; overflow-y: auto; position: relative; }
+        .lyrics-text { font-family: 'Amiri', serif; font-size: 1.6rem; line-height: 2.2; direction: rtl; white-space: pre-line; margin-top: 20px; }
+        
+        /* Copy Button Style */
+        .btn-copy { background: #e2e8f0; color: #475569; border: none; padding: 8px 15px; border-radius: 5px; cursor: pointer; font-size: 0.9rem; font-weight: 600; margin-bottom: 10px; transition: 0.2s; }
+        .btn-copy:hover { background: #cbd5e1; }
+        .btn-copy i { margin-right: 5px; }
+
+        /* Footer Style */
+        footer { background: var(--primary); color: white; padding: 40px 20px; text-align: center; margin-top: 40px; border-top: 3px solid var(--gold); }
+        .dev-info { font-size: 0.9rem; opacity: 0.9; margin-bottom: 15px; }
+        .social-icons { display: flex; justify-content: center; gap: 20px; margin-top: 15px; }
+        .contact-link { display: inline-flex; align-items: center; justify-content: center; background: var(--gold); color: #000; width: 45px; height: 45px; border-radius: 50%; text-decoration: none; font-size: 1.2rem; transition: 0.3s; }
+        .contact-link:hover { transform: scale(1.1); background: #fff; }
+        .footer-tag { display: block; font-size: 0.7rem; color: var(--gold); margin-top: 8px; font-weight: 600; text-transform: uppercase; }
+
+        @media (max-width: 768px) { .kalam-grid { grid-template-columns: 1fr; } .hero h1 { font-size: 1.8rem; } }
+    </style>
+</head>
+<body>
+<div class="wrapper">
+    <nav><a href="index.html" class="logo">Kalam-e-Sarkar</a></nav>
+
+    <div class="hero">
+        <h1>Kalam-e-Sarkar Ala Hazrat</h1>
+        <p>A Spiritual Journey through Poetry</p>
+    </div>
+
+    <div class="search-area">
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="Search Naat, Reciter..." onkeyup="filterKalam()">
+        </div>
+    </div>
+
+    <div class="ad-slot">
+        <script type="text/javascript">
+            atOptions = {
+                'key' : '99b69276ffff0da523097d5d0babb65a',
+                'format' : 'iframe',
+                'height' : 60,
+                'width' : 468,
+                'params' : {}
+            };
+        </script>
+        <script type="text/javascript" src="https://www.highperformanceformat.com/99b69276ffff0da523097d5d0babb65a/invoke.js"></script>
+    </div>
+
+    <div class="container">
+        <div class="kalam-grid" id="mainGrid">
+            <p style="text-align:center; width:100%;">Loading Kalam from Database...</p>
+        </div>
+    </div>
+
+    <div class="ad-slot">
+        <script type="text/javascript">
+            atOptions = {
+                'key' : '99b69276ffff0da523097d5d0babb65a',
+                'format' : 'iframe',
+                'height' : 60,
+                'width' : 468,
+                'params' : {}
+            };
+        </script>
+        <script type="text/javascript" src="https://www.highperformanceformat.com/99b69276ffff0da523097d5d0babb65a/invoke.js"></script>
+    </div>
+
+    <footer>
+        <div class="dev-info">
+            <p>&copy; 2026 Kalam-e-Sarkar Ala Hazrat</p>
+            <p style="font-weight: 300;">Website developed by <strong>Sami Raza Azhari</strong> & <strong>Abuzaid Khan</strong></p>
+        </div>
+        
+        <div class="social-icons">
+            <a href="https://www.youtube.com/@samirazaazhari" target="_blank" class="contact-link" title="YouTube"><i class="fab fa-youtube"></i></a>
+            <a href="https://www.instagram.com/sami_raza_azhari?igsh=MTZ0YzBsMzhjZWlhaw==" target="_blank" class="contact-link" title="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="https://69badfd92a88cb2600c225f1--strong-froyo-ba1e53.netlify.app/" target="_blank" class="contact-link" title="Contact Us"><i class="fas fa-briefcase"></i></a>
+        </div>
+        <span class="footer-tag">Connect With Us</span>
+    </footer>
+</div>
+
+<div id="lyricModal" class="modal">
+    <div class="modal-content">
+        <h2 id="mTitle" style="color:var(--primary); font-family:'Amiri',serif; margin-bottom: 5px;"></h2>
+        <button class="btn-copy" id="copyBtn" onclick="copyLyrics()"><i class="fas fa-copy"></i> Copy Lyrics</button>
+        <div id="mBody" class="lyrics-text"></div>
+        <button onclick="closeLyrics()" style="margin-top:20px; padding:10px 20px; background:var(--primary); color:white; border:none; border-radius:5px; cursor:pointer; width: 100%;">Close</button>
+    </div>
+</div>
+
+<script>
+    const API_URL = 'https://sheetdb.io/api/v1/dtzpq4ogpaoe7';
+    let allKalam = [];
+
+    function getYoutubeID(url) {
+        if(!url) return null;
+        const regExp = /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|\&v=)([^#\&\?]*).*/;
+        const match = url.match(regExp);
+        return (match && match[2].length === 11) ? match[2] : null;
+    }
+
+    async function loadKalam() {
+        try {
+            const res = await fetch(API_URL);
+            allKalam = await res.json();
+            renderCards(allKalam);
+        } catch (error) {
+            document.getElementById('mainGrid').innerHTML = '<p style="text-align:center; width:100%;">Error loading data.</p>';
+        }
+    }
+
+    function renderCards(data) {
+        const grid = document.getElementById('mainGrid');
+        grid.innerHTML = data.length ? '' : '<p style="text-align:center; width:100%">No Kalam found.</p>';
+        data.forEach((item, index) => {
+            if(!item.title) return; 
+            const videoID = getYoutubeID(item.url); 
+            const embedURL = videoID ? `https://www.youtube.com/embed/${videoID}` : '';
+            grid.innerHTML += `
+            <div class="kalam-card">
+                <div class="video-box">
+                    ${videoID ? `<iframe src="${embedURL}" allowfullscreen loading="lazy"></iframe>` : `<p style="color:white;text-align:center;padding-top:20%;">No Video</p>`}
+                </div>
+                <div class="card-body">
+                    <h3>${item.title}</h3>
+                    <p style="font-size:0.8rem; color:#666;"><i class="fas fa-microphone"></i> ${item.reciter}</p>
+                    <button class="btn-gold" onclick="openLyrics(${index})">Read Lyrics</button>
+                </div>
+            </div>`;
+        });
+    }
+
+    function filterKalam() {
+        const term = document.getElementById('searchInput').value.toLowerCase();
+        renderCards(allKalam.filter(k => 
+            (k.title && k.title.toLowerCase().includes(term)) || 
+            (k.reciter && k.reciter.toLowerCase().includes(term))
+        ));
+    }
+
+    function openLyrics(index) {
+        const item = allKalam[index];
+        document.getElementById('mTitle').innerText = item.title;
+        document.getElementById('mBody').innerText = item.lyrics;
+        document.getElementById('lyricModal').style.display = 'flex';
+        document.getElementById('copyBtn').innerHTML = '<i class="fas fa-copy"></i> Copy Lyrics';
+    }
+
+    function closeLyrics() { document.getElementById('lyricModal').style.display = 'none'; }
+
+    // Universal Copy Function
+    function copyLyrics() {
+        const lyrics = document.getElementById('mBody').innerText;
+        const btn = document.getElementById('copyBtn');
+        const dummy = document.createElement("textarea");
+        document.body.appendChild(dummy);
+        dummy.value = lyrics;
+        dummy.select();
+        dummy.setSelectionRange(0, 99999);
+        try {
+            if(document.execCommand('copy')) {
+                btn.innerHTML = '<i class="fas fa-check"></i> Copied!';
+                setTimeout(() => { btn.innerHTML = '<i class="fas fa-copy"></i> Copy Lyrics'; }, 2000);
+            }
+        } catch (err) { console.error('Error copying', err); }
+        document.body.removeChild(dummy);
+    }
+
+    window.onload = loadKalam;
+</script>
+</body>
+</html>
